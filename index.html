@@ -2,11 +2,352 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0f">
 <title>NEVERLIET</title>
-<link rel="stylesheet" href="styles.css">
+<style>
+:root {
+  --bg: #0b0c0f;
+  --panel: #16181d;
+  --panel-border: #2a2d34;
+  --text: #e9eaec;
+  --text-dim: #9a9da5;
+  --accent: #ffffff;
+  --card: #1c1f25;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.bg-loop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #000;
+  background-image: url('https://i.pinimg.com/1200x/aa/17/a4/aa17a4e152535fd8b76bca4e60288849.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.35;
+}
+
+.topbar, main, footer {
+  position: relative;
+  z-index: 2;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 40px;
+  border-bottom: 1px solid var(--panel-border);
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+
+.logo img {
+  height: 30px;
+  width: 30px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dim);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.tab-btn:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+
+.tab-btn.active {
+  color: var(--text);
+  background: var(--card);
+  border-color: var(--panel-border);
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.tab-content {
+  display: none;
+  width: 100%;
+  max-width: 980px;
+  animation: fadeIn 0.25s ease;
+}
+
+.tab-content.active {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 36px;
+  width: 100%;
+}
+
+.home-layout,
+.video-layout {
+  display: flex;
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+}
+
+.preview-box {
+  flex: 1;
+  background: #000;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-box img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.home-info,
+.video-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-info h1,
+.video-info h1 {
+  font-size: 40px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.home-info p,
+.video-info p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: #fff;
+  color: #0b0c0f;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.cta-btn:hover {
+  opacity: 0.9;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  background: #000;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  flex: 1;
+  min-width: 0;
+}
+
+.video-frame iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-info .btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.video-info .btn-row .cta-btn {
+  padding: 11px 18px;
+  font-size: 14px;
+}
+
+.video-info h3 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 18px 0 8px;
+}
+
+.video-info p b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.about-wrap h2 {
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+
+.about-wrap p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+footer {
+  text-align: center;
+  padding: 16px;
+  color: var(--text-dim);
+  font-size: 12px;
+  border-top: 1px solid var(--panel-border);
+  word-break: break-word;
+}
+
+footer a {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+footer a:hover {
+  color: var(--text-dim);
+}
+
+@media (max-width: 768px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 18px;
+    gap: 12px;
+  }
+
+  .logo { font-size: 22px; }
+  .logo img { height: 24px; width: 24px; }
+
+  .tabs { width: 100%; padding-bottom: 2px; }
+  .tab-btn { padding: 8px 14px; font-size: 13px; }
+
+  main { padding: 20px 16px; align-items: flex-start; }
+
+  .tab-content.active {
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .card-panel { padding: 22px; border-radius: 12px; }
+
+  .home-layout,
+  .video-layout { flex-direction: column; gap: 20px; }
+  .preview-box { min-height: 220px; width: 100%; }
+  .home-info h1,
+  .video-info h1 { font-size: 28px; }
+  .home-info p,
+  .video-info p { font-size: 14px; }
+
+  .cta-btn { width: 100%; padding: 13px 20px; font-size: 14px; }
+
+  .video-info .btn-row { flex-direction: column; }
+  .video-info .btn-row .cta-btn { width: 100%; }
+
+  .about-wrap h2 { font-size: 20px; }
+  .about-wrap p { font-size: 14px; }
+
+  footer { padding: 14px 18px; font-size: 11px; }
+}
+
+@media (max-width: 420px) {
+  .logo { font-size: 20px; }
+  .home-info h1,
+  .video-info h1 { font-size: 24px; }
+  .tab-btn { padding: 7px 12px; font-size: 12px; }
+}
+</style>
 </head>
-<body> <div class="bg-loop"></div>
+<body>
+    <div class="bg-loop"></div>
+    <canvas id="snow"></canvas>
 
     <div class="topbar">
         <div class="logo">
@@ -14,55 +355,63 @@
             <img src="https://i.pinimg.com/originals/fb/5e/e0/fb5ee0243fd6a5679d8bde0ca50a0d1b.gif" alt="A">
         </div>
         <div class="tabs">
-            <button class="tab-btn active" onclick="showTab('home')">Главная</button>
-            <button class="tab-btn" onclick="showTab('video')">Обучающий ролик</button>
-            <button class="tab-btn" onclick="showTab('about')">Что такое NEVERLIET?</button>
-            <button class="tab-btn" onclick="showTab('security')">Безопасность</button>
+            <button class="tab-btn active" onclick="showTab('home', this)">Главная</button>
+            <button class="tab-btn" onclick="showTab('video', this)">Обучающий ролик</button>
+            <button class="tab-btn" onclick="showTab('about', this)">Что такое NEVERLIET?</button>
+            <button class="tab-btn" onclick="showTab('security', this)">Безопасность</button>
         </div>
     </div>
 
     <main>
 
-        <!-- ===================== ГЛАВНАЯ ===================== -->
         <div class="tab-content active" id="home">
             <div class="home-layout">
                 <div class="preview-box">
-                    <!-- Можно заменить на скриншот/превью мода -->
                     <img src="https://i.pinimg.com/originals/fb/5e/e0/fb5ee0243fd6a5679d8bde0ca50a0d1b.gif" alt="preview">
                 </div>
                 <div class="home-info">
                     <h1>NEVERLIET</h1>
-                    <p>Open-source stealer</p>
-
-                    
-
+                    <p>
+                        Каждый день миллионы людей хранят пароли, сессии Telegram и Roblox,
+                        банковские карты и крипто-кошельки в браузере. NEVERLIET собирает
+                        всё это за один запуск и отправляет тебе.
+                    </p>
                     <a href="https://t.me/neverliet" class="cta-btn" target="_blank" rel="noopener">Скачать NEVERLIET</a>
                 </div>
             </div>
         </div>
 
-        <!-- ===================== ОБУЧАЮЩИЙ РОЛИК ===================== -->
         <div class="tab-content" id="video">
-            <div class="card-panel video-wrap">
-                <h2>
-                    <p>Туториал.<br><боты из видео></p>
-                    <a href="https://t.me/@BotFather" class="cta-btn" target="_blank" rel="noopener">@BotFather</a>
-                    <a href="https://t.me/@Getmyid_bot" class="cta-btn" target="_blank" rel="noopener">@Getmyid_bot</a>
-                </h2>
+            <div class="video-layout">
                 <div class="video-frame">
-                    <!--
-                      ЗДЕСЬ ВСТАВИТЬ ССЫЛКУ НА ВИДЕО С YOUTUBE.
-                      Нужно вставить embed-ссылку вида:
-                      https://www.youtube.com/embed/ВАШ_ID_ВИДЕО
-                      Пример:
-                      <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
-                    -->
                     <iframe src="ссылка" allowfullscreen></iframe>
+                </div>
+                <div class="video-info">
+                    <h1>Туториал и ресурсы из видео</h1>
+                    <p>
+                        В ролике показано, как настроить канал для приёма данных и собрать
+                        NEVERLIET в Visual Studio 2022. Все ссылки из видео собраны здесь.
+                    </p>
+                    <div class="btn-row">
+                        <a href="https://t.me/BotFather" class="cta-btn" target="_blank" rel="noopener">@BotFather</a>
+                        <a href="https://t.me/Getmyid_bot" class="cta-btn" target="_blank" rel="noopener">@Getmyid_bot</a>
+                    </div>
+                    <h3>Установка Visual Studio 2022</h3>
+                    <p>
+                        NEVERLIET собирается в Visual Studio 2022. Скачай установщик,
+                        выбери нагрузку <b>«Разработка классических приложений .NET»</b>
+                        и дождись установки.
+                    </p>
+                    <a href="https://aka.ms/vs/17/release/vs_community.exe"
+                       class="cta-btn"
+                       target="_blank"
+                       rel="noopener">
+                        Скачать Visual Studio 2022
+                    </a>
                 </div>
             </div>
         </div>
 
-        <!-- ===================== Тектовый туториал ===================== -->
         <div class="tab-content" id="about">
             <div class="card-panel about-wrap">
                 <h2>
@@ -70,19 +419,16 @@
 
                     С помощью программ-стиллеров хакеры могут угонять аутентификационные данные (логины и пароли), файлы, данные банковских карт и т.д.
                 </h2>
-                <p>
-                    
-                </p>
+                <p></p>
             </div>
         </div>
-         
-        <!-- ===================== БЕЗОПАСНОСТЬ ===================== -->
+
         <div class="tab-content" id="security">
             <div class="card-panel about-wrap">
                 <h2>Безопасность</h2>
                 <p>
                     --безопасен ли Neverliet?
-                    Neverliet полностью безопасен для вашего компютера и вот почему
+                    Neverliet полностью безопасен для вашего компьютера и вот почему:
                     NEVERLIET открывается в Visual Studio 2022.
                     Исходный код доступен для просмотра.
                     Запуск .exe и .bat не требуется.
@@ -98,12 +444,128 @@
         <a href="http://t.me/neverliet?direct" target="_blank" rel="noopener">http://t.me/neverliet?direct</a>
     </footer>
 
-    <script>function showTab(id) {
+    <script>
+    function showTab(id, btn) {
       document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
       document.getElementById(id).classList.add('active');
-      event.target.classList.add('active');
-    }</script>
+      if (btn) {
+        btn.classList.add('active');
+      } else {
+        event.target.classList.add('active');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    </script>
+
+    <script>
+    (function () {
+      const canvas = document.getElementById('snow');
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = 1;
+      let flakes = [];
+      let piles = [];
+      const MAX_FLAKES = 140;
+      const MAX_PILES = 400;
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        canvas.style.width = W + 'px';
+        canvas.style.height = H + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function makeFlake() {
+        return {
+          x: Math.random() * W,
+          y: -10 - Math.random() * H * 0.5,
+          r: 1 + Math.random() * 2.5,
+          vy: 0.5 + Math.random() * 1.2,
+          vx: (Math.random() - 0.5) * 0.6,
+          sway: Math.random() * Math.PI * 2,
+          swaySpeed: 0.01 + Math.random() * 0.02,
+          alpha: 0.5 + Math.random() * 0.5
+        };
+      }
+
+      function init() {
+        flakes = [];
+        for (let i = 0; i < MAX_FLAKES; i++) flakes.push(makeFlake());
+        piles = [];
+      }
+
+      function pileHeightAt(x) {
+        let h = 0;
+        for (let i = 0; i < piles.length; i++) {
+          const p = piles[i];
+          if (Math.abs(p.x - x) < 12) {
+            h = Math.max(h, p.r * 1.4);
+          }
+        }
+        return h;
+      }
+
+      function step() {
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.sway += f.swaySpeed;
+          f.x += f.vx + Math.sin(f.sway) * 0.4;
+          f.y += f.vy;
+
+          if (f.x < -10) f.x = W + 10;
+          if (f.x > W + 10) f.x = -10;
+
+          const groundY = H - pileHeightAt(f.x) - f.r;
+          if (f.y >= groundY) {
+            if (piles.length < MAX_PILES) {
+              piles.push({
+                x: f.x,
+                y: groundY,
+                r: f.r,
+                life: 1,
+                maxLife: 60 + Math.random() * 120
+              });
+            }
+            flakes[i] = makeFlake();
+            flakes[i].y = -10;
+            continue;
+          }
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,' + f.alpha + ')';
+          ctx.fill();
+        }
+
+        for (let i = piles.length - 1; i >= 0; i--) {
+          const p = piles[i];
+          p.life -= 1 / p.maxLife;
+          if (p.life <= 0) {
+            piles.splice(i, 1);
+            continue;
+          }
+          const a = Math.min(1, p.life * 1.5);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255,255,255,' + (0.7 * a) + ')';
+          ctx.fill();
+        }
+
+        requestAnimationFrame(step);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      init();
+      step();
+    })();
+    </script>
 
 </body>
 </html>
